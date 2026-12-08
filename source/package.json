@@ -1,0 +1,10 @@
+{
+  "name": "senora-plan-build",
+  "private": true,
+  "description": "Local fonts for the print/PDF build of the SENORA plan",
+  "dependencies": {
+    "@fontsource/fraunces": "5.0.21",
+    "@fontsource/inter": "5.0.18",
+    "@fontsource/zcool-kuaile": "5.0.13"
+  }
+}

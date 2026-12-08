@@ -1,0 +1,5 @@
+site3/
+node_modules/
+*.pdf
+shot3_*.png
+__pycache__/
