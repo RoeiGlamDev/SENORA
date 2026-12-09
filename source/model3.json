@@ -24,7 +24,8 @@
    "ocost": 9500,
    "rval": 59000,
    "fprofit": 38040,
-   "upfront": 9000
+   "upfront": 9000,
+   "walk": 13.4
   },
   {
    "coll": "forest",
@@ -49,7 +50,8 @@
    "ocost": 12000,
    "rval": 79000,
    "fprofit": 52910,
-   "upfront": 6000
+   "upfront": 6000,
+   "walk": 19.11
   },
   {
    "coll": "forest",
@@ -74,7 +76,8 @@
    "ocost": 9000,
    "rval": 58800,
    "fprofit": 37068,
-   "upfront": 12000
+   "upfront": 12000,
+   "walk": 10.07
   },
   {
    "coll": "forest",
@@ -99,7 +102,8 @@
    "ocost": 5850,
    "rval": 44100,
    "fprofit": 27540,
-   "upfront": 12000
+   "upfront": 12000,
+   "walk": 8.8
   },
   {
    "coll": "forest",
@@ -124,7 +128,8 @@
    "ocost": 3600,
    "rval": 21000,
    "fprofit": 14562,
-   "upfront": 0
+   "upfront": 0,
+   "walk": 9.94
   },
   {
    "coll": "forest",
@@ -149,7 +154,8 @@
    "ocost": 8400,
    "rval": 53400,
    "fprofit": 37836,
-   "upfront": 1500
+   "upfront": 1500,
+   "walk": 25.3
   },
   {
    "coll": "forest",
@@ -174,7 +180,8 @@
    "ocost": 3250,
    "rval": 22500,
    "fprofit": 16100,
-   "upfront": 0
+   "upfront": 0,
+   "walk": 12.51
   },
   {
    "coll": "forest",
@@ -199,7 +206,8 @@
    "ocost": 6600,
    "rval": 46800,
    "fprofit": 30156,
-   "upfront": 9000
+   "upfront": 9000,
+   "walk": 8.07
   },
   {
    "coll": "forest",
@@ -224,7 +232,8 @@
    "ocost": 4500,
    "rval": 29500,
    "fprofit": 21380,
-   "upfront": 0
+   "upfront": 0,
+   "walk": 17.4
   },
   {
    "coll": "forest",
@@ -249,7 +258,8 @@
    "ocost": 6600,
    "rval": 35400,
    "fprofit": 23796,
-   "upfront": 1500
+   "upfront": 1500,
+   "walk": 16.45
   },
   {
    "coll": "forest",
@@ -274,7 +284,8 @@
    "ocost": 5000,
    "rval": 34500,
    "fprofit": 25280,
-   "upfront": 0
+   "upfront": 0,
+   "walk": 20.35
   },
   {
    "coll": "forest",
@@ -299,7 +310,8 @@
    "ocost": 4200,
    "rval": 34800,
    "fprofit": 25776,
-   "upfront": 0
+   "upfront": 0,
+   "walk": 8.08
   },
   {
    "coll": "addon",
@@ -324,7 +336,8 @@
    "ocost": 14000,
    "rval": 99000,
    "fprofit": 70010,
-   "upfront": 6000
+   "upfront": 6000,
+   "walk": 26.44
   },
   {
    "coll": "addon",
@@ -349,7 +362,8 @@
    "ocost": 16000,
    "rval": 119000,
    "fprofit": 85610,
-   "upfront": 6000
+   "upfront": 6000,
+   "walk": 32.34
   },
   {
    "coll": "addon",
@@ -374,7 +388,8 @@
    "ocost": 13200,
    "rval": 108000,
    "fprofit": 76200,
-   "upfront": 12000
+   "upfront": 12000,
+   "walk": 11.08
   },
   {
    "coll": "addon",
@@ -399,7 +414,8 @@
    "ocost": 2700,
    "rval": 17700,
    "fprofit": 12678,
-   "upfront": 0
+   "upfront": 0,
+   "walk": 16.93
   },
   {
    "coll": "addon",
@@ -424,7 +440,8 @@
    "ocost": 4200,
    "rval": 23700,
    "fprofit": 16413,
-   "upfront": 0
+   "upfront": 0,
+   "walk": 22.83
   },
   {
    "coll": "addon",
@@ -449,7 +466,8 @@
    "ocost": 1500,
    "rval": 14500,
    "fprofit": 11105,
-   "upfront": 0
+   "upfront": 0,
+   "walk": 8.27
   },
   {
    "coll": "addon",
@@ -474,7 +492,8 @@
    "ocost": 2250,
    "rval": 17500,
    "fprofit": 12970,
-   "upfront": 0
+   "upfront": 0,
+   "walk": 10.04
   },
   {
    "coll": "addon",
@@ -499,7 +518,8 @@
    "ocost": 2400,
    "rval": 15600,
    "fprofit": 11164,
-   "upfront": 0
+   "upfront": 0,
+   "walk": 11.22
   },
   {
    "coll": "addon",
@@ -524,7 +544,8 @@
    "ocost": 1200,
    "rval": 11400,
    "fprofit": 8706,
-   "upfront": 0
+   "upfront": 0,
+   "walk": 5.41
   },
   {
    "coll": "addon",
@@ -549,7 +570,8 @@
    "ocost": 16000,
    "rval": 78000,
    "fprofit": 45820,
-   "upfront": 16000
+   "upfront": 16000,
+   "walk": 8.46
   },
   {
    "coll": "xmas",
@@ -574,7 +596,8 @@
    "ocost": 7600,
    "rval": 47200,
    "fprofit": 30312,
-   "upfront": 6000
+   "upfront": 6000,
+   "walk": 13.26
   },
   {
    "coll": "xmas",
@@ -599,7 +622,8 @@
    "ocost": 3200,
    "rval": 23600,
    "fprofit": 17204,
-   "upfront": 0
+   "upfront": 0,
+   "walk": 16.64
   },
   {
    "coll": "xmas",
@@ -624,7 +648,8 @@
    "ocost": 1500,
    "rval": 17500,
    "fprofit": 13610,
-   "upfront": 0
+   "upfront": 0,
+   "walk": 9.75
   },
   {
    "coll": "xmas",
@@ -649,7 +674,8 @@
    "ocost": 1600,
    "rval": 15600,
    "fprofit": 11884,
-   "upfront": 0
+   "upfront": 0,
+   "walk": 10.93
   },
   {
    "coll": "xmas",
@@ -674,7 +700,8 @@
    "ocost": 4400,
    "rval": 27600,
    "fprofit": 19404,
-   "upfront": 0
+   "upfront": 0,
+   "walk": 19.4
   },
   {
    "coll": "xmas",
@@ -699,7 +726,8 @@
    "ocost": 6000,
    "rval": 34500,
    "fprofit": 22230,
-   "upfront": 3000
+   "upfront": 3000,
+   "walk": 16.54
   },
   {
    "coll": "xmas",
@@ -724,7 +752,8 @@
    "ocost": 1500,
    "rval": 17400,
    "fprofit": 13458,
-   "upfront": 0
+   "upfront": 0,
+   "walk": 7.98
   },
   {
    "coll": "xmas",
@@ -749,7 +778,8 @@
    "ocost": 2000,
    "rval": 18000,
    "fprofit": 13588,
-   "upfront": 0
+   "upfront": 0,
+   "walk": 12.7
   },
   {
    "coll": "xmas",
@@ -774,7 +804,8 @@
    "ocost": 4500,
    "rval": 29500,
    "fprofit": 18080,
-   "upfront": 6000
+   "upfront": 6000,
+   "walk": 11.12
   },
   {
    "coll": "xmas",
@@ -799,7 +830,8 @@
    "ocost": 2800,
    "rval": 23600,
    "fprofit": 17704,
-   "upfront": 0
+   "upfront": 0,
+   "walk": 16.83
   },
   {
    "coll": "xmas",
@@ -824,7 +856,8 @@
    "ocost": 2250,
    "rval": 19500,
    "fprofit": 14090,
-   "upfront": 1000
+   "upfront": 1000,
+   "walk": 9.98
   },
   {
    "coll": "xmas",
@@ -849,7 +882,8 @@
    "ocost": 3000,
    "rval": 20700,
    "fprofit": 14928,
-   "upfront": 0
+   "upfront": 0,
+   "walk": 19.59
   },
   {
    "coll": "xmas",
@@ -874,7 +908,8 @@
    "ocost": 5400,
    "rval": 40500,
    "fprofit": 24768,
-   "upfront": 9000
+   "upfront": 9000,
+   "walk": 7.56
   },
   {
    "coll": "xmas",
@@ -899,7 +934,8 @@
    "ocost": 1800,
    "rval": 15600,
    "fprofit": 11672,
-   "upfront": 0
+   "upfront": 0,
+   "walk": 10.93
   },
   {
    "coll": "xmas",
@@ -924,7 +960,8 @@
    "ocost": 3000,
    "rval": 23400,
    "fprofit": 15696,
-   "upfront": 3000
+   "upfront": 3000,
+   "walk": 8.55
   },
   {
    "coll": "cny",
@@ -949,7 +986,8 @@
    "ocost": 6600,
    "rval": 41400,
    "fprofit": 26094,
-   "upfront": 6500
+   "upfront": 6500,
+   "walk": 14.62
   },
   {
    "coll": "cny",
@@ -974,7 +1012,8 @@
    "ocost": 4800,
    "rval": 27600,
    "fprofit": 18064,
-   "upfront": 2000
+   "upfront": 2000,
+   "walk": 17.21
   },
   {
    "coll": "cny",
@@ -999,7 +1038,8 @@
    "ocost": 3000,
    "rval": 23400,
    "fprofit": 15696,
-   "upfront": 3000
+   "upfront": 3000,
+   "walk": 8.55
   },
   {
    "coll": "cny",
@@ -1024,7 +1064,8 @@
    "ocost": 3000,
    "rval": 21000,
    "fprofit": 15072,
-   "upfront": 0
+   "upfront": 0,
+   "walk": 9.75
   },
   {
    "coll": "cny",
@@ -1049,7 +1090,8 @@
    "ocost": 2400,
    "rval": 18000,
    "fprofit": 12416,
-   "upfront": 1500
+   "upfront": 1500,
+   "walk": 10.92
   },
   {
    "coll": "cny",
@@ -1074,7 +1116,8 @@
    "ocost": 3000,
    "rval": 22500,
    "fprofit": 16460,
-   "upfront": 0
+   "upfront": 0,
+   "walk": 12.7
   },
   {
    "coll": "cny",
@@ -1099,7 +1142,8 @@
    "ocost": 2500,
    "rval": 24500,
    "fprofit": 18755,
-   "upfront": 0
+   "upfront": 0,
+   "walk": 13.88
   },
   {
    "coll": "cny",
@@ -1124,7 +1168,8 @@
    "ocost": 3500,
    "rval": 24500,
    "fprofit": 14705,
-   "upfront": 6000
+   "upfront": 6000,
+   "walk": 8.17
   },
   {
    "coll": "cny",
@@ -1149,7 +1194,8 @@
    "ocost": 4000,
    "rval": 29500,
    "fprofit": 20605,
-   "upfront": 2000
+   "upfront": 2000,
+   "walk": 14.93
   },
   {
    "coll": "cny",
@@ -1174,7 +1220,8 @@
    "ocost": 4750,
    "rval": 29500,
    "fprofit": 19320,
-   "upfront": 3000
+   "upfront": 3000,
+   "walk": 13.97
   },
   {
    "coll": "cny",
@@ -1199,7 +1246,8 @@
    "ocost": 2500,
    "rval": 19500,
    "fprofit": 12830,
-   "upfront": 3000
+   "upfront": 3000,
+   "walk": 8.07
   },
   {
    "coll": "cny",
@@ -1224,7 +1272,8 @@
    "ocost": 2500,
    "rval": 19500,
    "fprofit": 14330,
-   "upfront": 0
+   "upfront": 0,
+   "walk": 10.93
   },
   {
    "coll": "cny",
@@ -1249,7 +1298,8 @@
    "ocost": 3600,
    "rval": 23700,
    "fprofit": 16953,
-   "upfront": 0
+   "upfront": 0,
+   "walk": 22.54
   },
   {
    "coll": "cny",
@@ -1274,7 +1324,8 @@
    "ocost": 3000,
    "rval": 22500,
    "fprofit": 14960,
-   "upfront": 3000
+   "upfront": 3000,
+   "walk": 9.84
   },
   {
    "coll": "cny",
@@ -1299,7 +1350,8 @@
    "ocost": 5600,
    "rval": 35600,
    "fprofit": 25624,
-   "upfront": 0
+   "upfront": 0,
+   "walk": 26.25
   }
  ],
  "sum": {
@@ -1401,8 +1453,8 @@
      15000
     ],
     [
-     "Trademarks: SENORA, Chinese name, logo, Lulu — classes 3/21/35",
-     9000
+     "Trademarks: SENORA, Chinese name, logo, Lulu — classes 3/21/28/35 (28 = Lulu figures)",
+     12000
     ],
     [
      "Packaging & label design (freelance; logo already done)",
@@ -1516,7 +1568,7 @@
    ]
   ]
  ],
- "sub": 826950,
+ "sub": 829950,
  "refund": 118000,
  "cont": 71000.0,
  "fixed": [
@@ -1547,8 +1599,8 @@
  ],
  "fixedtot": 70800,
  "wc": 141600,
- "total": 1039550.0,
- "spend": 779950.0,
+ "total": 1042550.0,
+ "spend": 782950.0,
  "sc": {
   "Slow start": {
    "gross": 150000,
@@ -1586,6 +1638,10 @@
  },
  "be": 113642,
  "be45": 128088,
+ "be_walk": 134687,
+ "walk_margin": 0.65,
+ "molds_forest": 15000,
+ "molds_addon": 16000,
  "stage2": [
   [
    "Second kiosk build (repeat drawings)",

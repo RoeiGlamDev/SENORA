@@ -4,6 +4,7 @@ FX = 6.65
 VAT = 1.13
 FREIGHT = 0.05
 FILING = 3000
+WALK_MARGIN = 0.65   # lowest margin you accept on a factory quote (chapter 9 'walk away above')
 
 P = []
 def add(coll, en, cn, note, make, maker, fac, retail, moq, q, unit='pc', filing=0, mold=0, pack=0.6, star=True, nq=None):
@@ -84,6 +85,8 @@ for p in P:
     p['rval'] = round(p['retail'] * p['q'])
     p['fprofit'] = round(p['profit'] * p['q'])
     p['upfront'] = p['filing'] * FILING + p['mold']
+    # walk-away factory price: the price at which your cost reaches 35% of the net price (margin falls to 65%)
+    p['walk'] = round((p['net'] * (1 - WALK_MARGIN) - p['pack'] - share) / (1 + FREIGHT), 2)
 
 def coll_sum(c, star_only=False):
     rows = [p for p in P if p['coll'] == c and (p['star'] or not star_only)]
@@ -111,7 +114,7 @@ stock = SUM[F]['cost'] + SUM[A]['cost']
 CAP = [
  ("Company, brand & content", [
    ("Company set-up (WFOE via agency; ¥0 if your partner's company signs)", 15000),
-   ("Trademarks: SENORA, Chinese name, logo, Lulu — classes 3/21/35", 9000),
+   ("Trademarks: SENORA, Chinese name, logo, Lulu — classes 3/21/28/35 (28 = Lulu figures)", 12000),
    ("Packaging & label design (freelance; logo already done)", 20000),
    ("Product photos & short videos", 12000)]),
  ("Product development & filing", [
@@ -167,7 +170,8 @@ STAGE2 = [("Second kiosk build (repeat drawings)", 240000, False), ("Mall deposi
 
 M = dict(fx=FX, products=P, sum=SUM, sumstar=SUMSTAR, gifts=GIFTS, cap=[[g, [list(x) for x in it]] for g, it in CAP], sub=sub,
          refund=refund, cont=cont, fixed=FIXED, fixedtot=fixedtot, wc=wc, total=total, spend=spend, sc=SC, be=round(be),
-         be45=round((fixedtot + 9000)/cm), stage2=STAGE2, s2tot=sum(v for _, v, _ in STAGE2), s2spend=sum(v for _, v, r in STAGE2 if not r),
+         be45=round((fixedtot + 9000)/cm), be_walk=round(fixedtot / ((1 - (1 - WALK_MARGIN) - 0.056) / VAT)), walk_margin=WALK_MARGIN,
+         molds_forest=molds_forest, molds_addon=molds_addon, stage2=STAGE2, s2tot=sum(v for _, v, _ in STAGE2), s2spend=sum(v for _, v, r in STAGE2 if not r),
          launch_filings=launch_filings, stock=stock, landed_pct=round(ln/nn*100, 1), oldtotal=3299180, prev_total=1039200)
 json.dump(M, open('model3.json', 'w'), ensure_ascii=False, indent=1)
 

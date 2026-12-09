@@ -13,7 +13,7 @@ def yd(v, dec=False):  # stacked ¥ / $
     return f"{yu(v) if dec else yuan(v)}<span class=us>{usd2(v) if dec else usd(v)}</span>"
 def yi(v): return f"{yuan(v)} <span class=usi>({usd(v)})</span>"
 
-import sup_rank, money_v4
+import sup_rank, money_v4, start_now
 P = M['products']; S = M['sum']; SS = M['sumstar']; sc = M['sc']
 
 # ------------------------------------------------------------------ product tables
@@ -335,18 +335,23 @@ SOURCES = [
  ("Lease sample: performance deposit = 3 months' rent", "https://lawinsider.com/zh/contracts/kuM9RZg2ABx"),
  ("Blind-box mold cost ≈ ¥4,000 per figure", "http://finance.sina.com.cn/tech/2021-03-16/doc-ikkntiam3017159.shtml"),
  ("USD/CNY ≈ 6.65 (Xe)", "https://www.xe.com/currencycharts/?from=USD&to=CNY"),
+ ("Chongqing The Ring (光环购物公园): 7-floor, 42 m indoor forest garden", "https://www.ourchinastory.com/cn/9230"),
+ ("Luxury brands in Chongqing malls: Paradise Walk, IFS, MixC (Jing Daily)", "https://jingdaily.com/chongqing-china-biggest-city-luxury-opportunity/"),
 ]
 
 launch_rval = S['forest']['rval'] + S['addon']['rval']
 launch_profit = S['forest']['profit'] + S['addon']['profit']
 pb = M['spend'] / sc['Base case']['ebitda']
 MV = money_v4.make(M, S, SS, yuan, usd)
+S9 = start_now.make(M)
 rep = {
  '{{KIOSKPINS}}': pins(), '{{PINLIST}}': pinlist(),
  '{{T_FOREST}}': pcards('forest'), '{{T_ADDON}}': pcards('addon'), '{{T_XMAS}}': pcards('xmas'), '{{T_CNY}}': pcards('cny'),
  '{{S_FOREST}}': csum(S['forest']), '{{S_ADDON}}': csum(S['addon']),
  '{{S_XMAS}}': csum(S['xmas'], extra=f'<div class=alt><span>Only the 8 ★ designs</span><b>{yi(SS["xmas"]["cost"])} → {yi(SS["xmas"]["rval"])}</b></div>'),
  '{{S_CNY}}': csum(S['cny'], extra=f'<div class=alt><span>Only the 10 ★ designs</span><b>{yi(SS["cny"]["cost"])} → {yi(SS["cny"]["rval"])}</b></div>'),
+ '{{S9_WEEKS}}': S9['weeks'], '{{S9_RULES}}': S9['qrules'], '{{S9_ASKS}}': S9['asks'], '{{S9_TRIP}}': S9['trip'],
+ '{{BEWALK}}': yuan(M['be_walk']), '{{BEWALKUSD}}': usd(M['be_walk']),
  '{{GIFTS}}': gift_cards(), '{{RANKED}}': sup_rank.ranked(), '{{SUPCARDS}}': sup_cards(), '{{SPEC}}': spec_rows(), '{{WHO}}': who_rows(),
  '{{M_WHERE}}': MV['where'], '{{M_FIXED}}': MV['fixed'], '{{M_SCEN}}': MV['scen'], '{{M_STOCK}}': MV['stock'], '{{M_STAGE2}}': MV['stage2'], '{{CAP}}': cap_table(), '{{PL}}': pl_table(), '{{FIXED}}': fixed_rows(), '{{SEASON}}': season_rows(), '{{STAGE2}}': stage2(), '{{GANTT}}': gantt(),
  '{{SOURCES}}': ''.join(f'<li><a href="{E(u)}">{E(t)}</a></li>' for t, u in SOURCES),
