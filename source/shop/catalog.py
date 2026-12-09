@@ -183,32 +183,44 @@ P = [
 GLYPH = {'monkey': '猴', 'luckylulu': '福'}
 
 # Collections, in page order. key = the model's coll field.
+# scene = which of Roei's scene pictures stands behind it; keys = the few pieces shown on the home page slider.
 COLLS = [
- dict(key='forest', id='forest', tone='forest',
-      name=('Forest', '森林系列'), when=('All year', '全年在架'),
-      title=('The forest, all year', '森林系列，四季常在'),
+ dict(key='forest', id='forest', name=('Forest', '森林系列'), when=('All year', '全年在架'),
+      title=('The Forest Collection', '森林系列'),
       lead=('Twelve pieces that stay on the shelf in every season: our fawn, a hotpot, mushrooms and pinecones.',
             '十二件四季常在的作品：小鹿、火锅、蘑菇和松果。'),
-      door='lulu', door_pos='22% 50%', wx='spores'),
- dict(key='addon', id='everyday', tone='mist',
-      name=('Everyday', '日常系列'), when=('All year', '全年在架'),
-      title=('Everyday things for the bath', '每天都用得上'),
+      scene='arch', flip=False, grade='', wx='spores', keys=['lulu', 'hotpot', 'mushroom', 'pinecone', 'mahjong']),
+ dict(key='addon', id='everyday', name=('Everyday', '日常系列'), when=('All year', '全年在架'),
+      title=('Everyday Bath Things', '日常沐浴'),
       lead=('Scrubs, lotions and hand creams, and the tools that go with them.',
             '磨砂膏、身体乳、护手霜，还有搭配它们的沐浴用具。'),
-      door='lotion', door_pos='62% 50%', wx='bubbles'),
- dict(key='xmas', id='christmas', tone='spruce',
-      name=('Christmas', '圣诞系列'), when=('10 November to 31 December', '11月10日至12月31日'),
-      title=('Christmas in the forest', '森林里的圣诞'),
+      scene='lagoon', flip=True, grade='', wx='bubbles', keys=['lotion', 'scrub', 'handcream', 'puff', 'brush']),
+ dict(key='xmas', id='christmas', name=('Christmas', '圣诞系列'), when=('10 November to 31 December', '11月10日至12月31日'),
+      title=('Christmas in the Forest', '森林里的圣诞'),
       lead=('Fifteen winter pieces, on the shelf from 10 November to 31 December 2027.',
             '十五件冬日作品，2027年11月10日至12月31日在架。'),
-      door='cocoa', door_pos='52% 50%', wx='snow'),
- dict(key='cny', id='newyear', tone='lacquer',
-      name=('New Year', '新年系列'), when=('26 December to 10 February', '12月26日至2月10日'),
+      scene='valley', flip=False, grade='winter', wx='snow', keys=['friends', 'snowglobe', 'cocoa', 'santa', 'peaceapple']),
+ dict(key='cny', id='newyear', name=('New Year', '新年系列'), when=('26 December to 10 February', '12月26日至2月10日'),
       title=('New Year, Year of the Monkey', '猴年新春'),
       lead=('Fifteen pieces for Spring Festival 2028, on the shelf from 26 December to 10 February.',
             '为2028年春节准备的十五件作品，12月26日至2月10日在架。'),
-      door='fortune', door_pos='50% 50%', wx='embers'),
+      scene='arch', flip=True, grade='festive', wx='embers', keys=['lion', 'fortune', 'ingot', 'koi', 'lantern']),
 ]
+
+# Roei's scene pictures. pod = where a product stands (x, y as a share of the picture), size = product height as a share of the picture height.
+SCENES = {
+ 'arch':   dict(pod=(0.676, 0.728), size=0.36),
+ 'lagoon': dict(pod=(0.700, 0.722), size=0.36),
+ 'valley': dict(pod=(0.585, 0.866), size=0.38),
+ 'island': dict(pod=(0.5, 0.5), size=0.3),
+}
+
+# Contact details for the chat bubbles and for sending an order. Empty until Roei supplies them.
+SITE = dict(
+    whatsapp='',      # full number with country code, digits only, e.g. 8613800000000
+    wechat_id='',     # WeChat ID shown in the WeChat bubble
+    wechat_qr='',     # path of a QR picture inside shop/img/, e.g. img/wechat-qr.png
+)
 
 # Gift boxes: key, model-name prefix, English name, Chinese name, contents [(product key, qty)], free blind box?
 GIFTS = [
@@ -217,13 +229,13 @@ GIFTS = [
  ('gift3', 'Big Forest', 'Big Forest Gift Chest', '森林大礼', [('lotion', 1), ('scrub', 1), ('hotpot', 1), ('acorn', 1), ('brush', 1)], True),
 ]
 
-# Kiosk hotspots: x, y in pixels of ../up/kiosk1.png (1671 x 941), English, Chinese.
+# Kiosk hotspots: x, y in pixels of ../up/scene_island.webp (1672 x 941), English, Chinese.
 SPOTS = [
- (300, 432, 'Fallen-log counter. Soap loaves are cut to the weight you ask for.', '倒木皂台。香皂按你要的重量现切。'),
- (430, 205, 'Moss arch. Lotions, scrubs and gift boxes.', '苔藓拱门。身体乳、磨砂膏和礼盒。'),
- (862, 398, 'Stone pond with a waterfall. Watch a bath bomb fizz.', '石头水池和小瀑布。现场看泡澡球起泡。'),
- (1265, 318, 'Mushroom lamps. There are seven.', '蘑菇灯，一共七盏。'),
- (872, 668, 'Lulu on a moss mound. The photo spot.', '苔藓小丘上的鹿鹿。拍照的地方。'),
- (560, 772, 'Stepping stones lead in through the moss.', '踩着石头，穿过苔藓走进来。'),
- (1470, 452, 'Twig fence. Loofahs, brushes and puffs.', '树枝围栏。丝瓜络、背刷和沐浴球。'),
+ (520, 462, 'Fallen-log counter. Soap loaves are cut to the weight you ask for.', '倒木皂台。香皂按你要的重量现切。'),
+ (560, 300, 'Moss arch. Lotions, scrubs and gift boxes.', '苔藓拱门。身体乳、磨砂膏和礼盒。'),
+ (852, 432, 'Stone pond with a waterfall. Watch a bath bomb fizz.', '石头水池和小瀑布。现场看泡澡球起泡。'),
+ (1176, 372, 'Mushroom lamps. There are seven.', '蘑菇灯，一共七盏。'),
+ (1030, 612, 'Lulu on a moss mound. The photo spot.', '苔藓小丘上的鹿鹿。拍照的地方。'),
+ (812, 662, 'Stepping stones lead in through the moss.', '踩着石头，穿过苔藓走进来。'),
+ (1322, 468, 'Twig fence. Loofahs, brushes and puffs.', '树枝围栏。丝瓜络、背刷和沐浴球。'),
 ]

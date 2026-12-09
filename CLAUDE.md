@@ -32,7 +32,12 @@ In a Claude Code cloud session: `pip install --break-system-packages playwright=
 
 ## The shop site (`shop/`, source in `source/shop/`)
 
-A customer-facing catalogue, separate from the plan: English and Chinese, US$ or RMB, all 52 pieces and 3 gift boxes with pictures and prices. It shows **sell prices only**, never costs. It is a catalogue, not a checkout: there is no cart.
+The customer site, separate from the plan: English and Chinese, US$ or RMB. It shows **sell prices only**, never costs.
+
+- `index.html`: a journey of full-screen scenes. Hero (Roei's island picture), then one scene per collection where a few key pieces take turns on a podium, then gift boxes, Lulu, the kiosk. Clouds drift over every scene and roll in between scenes as you scroll.
+- `c-<collection>.html`: every piece of one collection.
+- `p-<piece>.html`: one page per piece (52 pieces + 3 gift boxes): what it is, how to use it, good to know, Add to cart, Buy now.
+- Cart: kept in the visitor's browser. **There is no payment.** The order is sent by WhatsApp or WeChat. Put the numbers in `SITE` in `catalog.py` (empty now, so the site says "coming soon").
 
 ```
 cd source/shop && python3 build_shop.py     # or ../build.sh, which runs it too
@@ -40,22 +45,29 @@ cd source/shop && python3 build_shop.py     # or ../build.sh, which runs it too
 
 | File | What it does |
 |---|---|
-| `build_shop.py` | Fills `template.html` and writes `shop/index.html`, `shop.css`, `shop.js`, `sky.js`, fonts. Prices come from `../model3.json` (retail). |
-| `catalog.py` | Customer names and one-line descriptions in English and Chinese, collections, gift-box contents, kiosk hotspots. |
-| `template.html`, `shop.css`, `shop.js` | Page, styles, behaviour. Text is written `[[English||中文]]`; prices `{{¥299}}`. Both languages are in the HTML and CSS shows one. |
-| `sky.js` | The hero's cloud sea (WebGL, no libraries). Stills `shop/img/sky-*.{jpg,webp}` are the fallback. |
-| `make_images.py`, `crops_shop.py` | Label-free product crops from the boards, 4× upscaled (Real-ESRGAN x4plus via `ncnn`; falls back to Lanczos). Rerun only if a board changes. |
-| `make_kiosk.py` | Cuts the kiosk out of the mall render (also removes the Chanel / Dior / Loewe signs). |
+| `build_shop.py` | Writes every page, `data.js` (names and prices for the cart), and copies `shop.css`, `shop.js`, `clouds.js`, fonts. Prices come from `../model3.json` (retail). |
+| `catalog.py` | Customer names and one-line descriptions (English + Chinese), collections (`COLLS`: scene, key pieces for the home page), podium position per scene (`SCENES`), gift-box contents, kiosk hotspots, `SITE` (WhatsApp / WeChat). |
+| `content.py` | Product-page text by kind of product: about, how to use, good to know. |
+| `shop.css`, `shop.js` | Styles and behaviour (scenes on scroll, cloud carousel, cart, chat bubbles, page changes behind a cloud veil). |
+| `clouds.js` | The clouds (WebGL, no libraries): mist over every page, the hero sky, puffs, white-out between scenes. |
+| `make_clean.py`, `labels.py` | Paint the wooden name plaques out of the boards (LaMa), so every product is whole. |
+| `make_images.py`, `crops_shop.py` | Crop each product, upscale 4× (Real-ESRGAN via `ncnn`), cut it out of its background (`rembg`; `CUT` picks the model per piece, `TRIM` wipes stray bits). Writes `shop/img/p/` (photos) and `shop/img/cut/` (cut-outs). |
+| `make_scenes.py` | Exports Roei's scene pictures (`source/up/scene_*.webp`) to `shop/img/scene-*.webp`. |
 | `make_brand.py`, `make_fonts.py`, `make_og.py` | Logo and wordmark files from Roei's logo; the Chinese display font subset (rerun after changing Chinese text); the share picture. |
+
+The picture scripts only need rerunning when a board or scene changes. They need tools that are not in the repo: `torch` + `big-lama.pt` (`$SENORA_LAMA`), `ncnn` + the Real-ESRGAN x4plus model (`$SENORA_SR_MODELS`), `rembg`, and the full Noto Serif SC font (`$SENORA_FONT_SRC`).
 
 Decisions made for the shop (keep unless Roei says otherwise):
 
+- The look is **light: sky, clouds and nature**, after Roei's own hero mock-up (`source/up/scene_hero_mockup.webp`): white glass panels, pill buttons, Playfair Display italic headlines, leaf green text. He rejected the first dark-green flat version as "cheap".
+- The home page shows only a few key pieces per collection (`keys` in `COLLS`). Every piece opens as a **full page**, never a popup.
+- Scenes are Roei's pictures. Christmas reuses the valley with a winter tint, New Year reuses the arch mirrored with a warm tint, gift boxes reuse the lagoon, until he makes pictures for them.
 - Language sets the currency (English → US$, 中文 → RMB) until the visitor picks a currency by hand.
-- The logo is never redrawn: the footer uses the full lockup, the top bar uses the SENORA lettering cropped from it.
-- No rounded cards, no zoom on hover, no uppercase tracked labels, no emoji. Corners are 2 px. One field colour per collection.
+- The logo is never redrawn: the hero and footer use the full lockup, the top bar the SENORA lettering cropped from it (both from his logo file, coloured green with a CSS mask).
 - Fonts are in `shop/fonts/` and nothing loads from another site, so the page works in China and sends visitors' data nowhere.
+- Product pages say only what we know. No weights, scents or ingredient lists yet: add them in `content.py` / `catalog.py` when the factories confirm.
 - Two pieces have no picture yet (Year of the Monkey Soap, Lucky Lulu Bath Bomb): they show a gold 猴 / 福 plate. Add `monkey` / `luckylulu` to `crops_shop.py` and drop the `nopic` flag in `catalog.py` when Roei has pictures.
-- Design skills in `.claude/skills/` (Hallmark, Unslop, Hairline, Astryx) are pinned copies; see `.claude/skills/SOURCES.md`. The shop follows Hallmark and Unslop.
+- Design skills in `.claude/skills/` (Hallmark, Unslop, Hairline, Astryx) are pinned copies; see `.claude/skills/SOURCES.md`. Where their rules (no rounded cards, no uppercase labels) clash with Roei's mock-up, his mock-up wins.
 
 ## Model assumptions (in `senora_model.py`)
 
@@ -74,10 +86,9 @@ USD/CNY 6.65 · VAT 13% (profit is after VAT) · delivery 5% of factory price ·
 
 ## Open questions
 
+- Shop: Roei will send the **WhatsApp and WeChat numbers** (then fill `SITE` in `catalog.py` and rebuild). No online payment yet: decide if orders stay on WhatsApp / WeChat or move to a WeChat mini-program or shop.
 - The shop states "Opening in Chongqing on 20 May 2027", "Chengdu next" and "free blind-box Lulu at ¥299" from the plan. Roei should confirm these before the shop goes public. The mall is shown as "To be announced".
-
 - Chapter 9 dates (Guangdong trip 11–15 Jan 2027) and the Chongqing mall shortlist (MixC, Times Paradise Walk, The Ring, Raffles City, IFS) are suggestions; Roei hasn't confirmed them.
-
 - Chinese brand name: 森诺拉 or keep 森泡泡? Trademark search still needed (SENORA conflicts exist in class 3 in India and for US wine).
 - "Wholesale" price is assumed to mean the factory price, not a B2B resale price.
 - The CNY board shows rabbit/snake; 2028 is the Year of the Monkey (already swapped in the model).
