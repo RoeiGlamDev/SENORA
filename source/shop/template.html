@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-cur="usd">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SENORA, handmade soap and bath from a small forest</title>
+<meta name="description" content="SENORA makes handmade soap and bath bombs shaped like fawns, mushrooms and pinecones. See all four collections with prices in US dollars or RMB.">
+<meta name="theme-color" content="#0f3d2e">
+<meta property="og:title" content="SENORA, a forest you can bathe in">
+<meta property="og:description" content="Handmade soap and bath bombs shaped like fawns, mushrooms and pinecones.">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="img/icon-64.png" sizes="64x64">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="fonts/marcellus-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Language and currency are set before the first paint, so the page never flashes the wrong one. */
+(function(){var d=document.documentElement,q=new URLSearchParams(location.search),s={};
+try{s=window.localStorage||{}}catch(e){}
+var l=q.get('lang')||s['senora-lang']||(/^zh/i.test(navigator.language||'')?'zh':'en');l=l==='zh'?'zh':'en';
+var c=q.get('cur')||s['senora-cur']||(l==='zh'?'cny':'usd');c=c==='cny'?'cny':'usd';
+d.setAttribute('data-lang',l);d.setAttribute('data-cur',c);d.lang=l==='zh'?'zh-Hans':'en';d.className+=' js';})();
+</script>
+<link rel="stylesheet" href="shop.css?v={{V}}">
+</head>
+<body>
+<a class="skip" href="#collections">[[Skip to the collections||跳到系列]]</a>
+
+<header class="nav" id="nav" data-tone="sky">
+  <a class="nav-logo" href="#top" aria-label="SENORA"><span class="wordmark" aria-hidden="true"></span></a>
+  <nav class="nav-links" id="menu" aria-label="Sections">
+    <a href="#collections">[[Collections||系列]]</a>
+    <a href="#gifts">[[Gift boxes||礼盒]]</a>
+    <a href="#lulu">[[Lulu||鹿鹿]]</a>
+    <a href="#kiosk">[[The kiosk||森林小店]]</a>
+  </nav>
+  <div class="nav-tools">
+    <div class="seg" role="group" aria-label="Language / 语言">
+      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-set-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
+    </div>
+    <div class="seg" role="group" aria-label="Currency / 货币">
+      <button type="button" data-set-cur="usd" aria-pressed="true">$</button>
+      <button type="button" data-set-cur="cny" aria-pressed="false">¥</button>
+    </div>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">[[Menu||菜单]]</button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================================================================== HERO: above the clouds -->
+<section class="hero" id="hero" aria-labelledby="hero-h">
+  <div class="hero-stage">
+    <div class="sky sky-back" aria-hidden="true"><canvas></canvas></div>
+    <picture class="island" aria-hidden="true">
+      <source media="(min-width: 900px)" srcset="img/island-kiosk3-2800.webp">
+      <img src="img/island-kiosk3-1400.webp" width="{{ISL3_W}}" height="{{ISL3_H}}" alt="" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="sky sky-front" aria-hidden="true"><canvas></canvas></div>
+    <div class="hero-copy">
+      <h1 id="hero-h">[[A forest you can bathe in||一座可以<br>泡澡的森林]]</h1>
+      <p class="hero-sub">[[Handmade soap and bath bombs shaped like fawns, mushrooms and pinecones.||手工皂和泡澡球，做成小鹿、蘑菇和松果的样子。]]</p>
+      <p class="hero-act">
+        <a class="btn btn-solid" href="#collections">[[See the collections||看看全部系列]]</a>
+        <a class="btn btn-line" href="#kiosk">[[Visit the kiosk||到店看看]]</a>
+      </p>
+    </div>
+    <p class="hero-note">[[Opening in Chongqing on 20 May 2027||2027年5月20日，重庆开业]]</p>
+  </div>
+</section>
+
+<!-- ================================================================== LIBRARY: four doors -->
+<section class="library tone-forest" id="collections" aria-labelledby="lib-h">
+  <div class="wrap">
+    <div class="lib-head rv">
+      <h2 id="lib-h">[[Fifty-two pieces in four collections||四个系列，五十二件作品]]</h2>
+      <p>[[Two stay all year. Two arrive with the season. Move across a door to clear the mist.||两个系列全年在架，两个随季节而来。在门上滑过，拨开雾气。]]</p>
+    </div>
+  </div>
+  <div class="doors" id="doors">
+{{DOORS}}
+  </div>
+</section>
+
+<!-- ================================================================== COLLECTIONS -->
+<div class="catwrap">
+<div class="viewbar tone-forest" id="viewbar">
+  <div class="wrap viewbar-in">
+    <nav class="jump" aria-label="Collections">{{JUMP}}</nav>
+    <div class="seg seg-view" role="group" aria-label="View">
+      <button type="button" data-set-view="plates" aria-pressed="true">[[Pictures||图片]]</button>
+      <button type="button" data-set-view="list" aria-pressed="false">[[Price list||价目表]]</button>
+    </div>
+  </div>
+</div>
+<div id="catalogue" data-view="plates">
+{{COLLECTIONS}}
+</div>
+</div>
+
+<!-- ================================================================== GIFT BOXES -->
+<section class="gifts tone-mist" id="gifts" aria-labelledby="gifts-h">
+  <div class="wrap">
+    <header class="coll-head rv">
+      <h2 id="gifts-h">[[Three boxes, packed at the kiosk||三款礼盒，店里现装]]</h2>
+      <div class="coll-lead"><p>[[Each box costs less than its pieces bought one by one.||每一盒，都比一件件单买更划算。]]</p></div>
+    </header>
+    <ul class="giftrow">
+{{GIFTS}}
+    </ul>
+  </div>
+</section>
+
+<!-- ================================================================== LULU -->
+<section class="lulu tone-forest" id="lulu" aria-labelledby="lulu-h">
+  <div class="wrap lulu-in">
+    <figure class="lulu-pic rv">
+      <img src="img/p/blindbox.webp" width="{{BB_W}}" height="{{BB_H}}" alt="" loading="lazy" decoding="async">
+      <figcaption>[[Lulu in four seasons, the blind-box figures||四季的鹿鹿，盲盒公仔]]</figcaption>
+    </figure>
+    <div class="lulu-copy rv">
+      <h2 id="lulu-h">[[Lulu, the fawn with mushroom antlers||鹿鹿，头顶蘑菇的小鹿]]</h2>
+      <p>[[鹿 (lù) is the word for deer, and it sounds like 禄, good fortune. Lulu turns up as a bath bomb, a bath puff and a small figure in a blind box.||“鹿”与“禄”同音，是好福气的意思。你会在泡澡球、沐浴球和盲盒里遇见鹿鹿。]]</p>
+      <p class="lulu-offer">[[Spend {{¥299}} and a blind-box Lulu comes with it.||消费满{{¥299}}，送一只鹿鹿盲盒。]]</p>
+      <p class="lulu-pun" lang="zh-Hans">一鹿有你</p>
+      <p class="lulu-pun-note">[[“One deer, with you”: a play on 一路有你, with you all the way.||取“一路有你”的谐音。]]</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================== KIOSK -->
+<section class="kiosk tone-sky" id="kiosk" aria-labelledby="kiosk-h">
+  <div class="wrap">
+    <header class="coll-head rv">
+      <h2 id="kiosk-h">[[The kiosk is a small forest||小店本身，就是一片小森林]]</h2>
+      <div class="coll-lead"><p>[[Cold mist drifts over the moss. Tap a number to see what is there.||冷雾在苔藓上慢慢飘。点一下数字，看看那里有什么。]]</p></div>
+    </header>
+  </div>
+  <div class="kiosk-stage rv">
+    <div class="kiosk-scroll"><div class="kiosk-pic">
+      <img src="img/island-kiosk1-1400.webp" srcset="img/island-kiosk1-1400.webp 1400w, img/island-kiosk1-2800.webp 2800w" sizes="(max-width: 900px) 160vw, 1240px" width="{{ISL1_W}}" height="{{ISL1_H}}" alt="The SENORA kiosk: a log counter with the SENORA sign, a moss arch of shelves, a stone pond with a waterfall, mushroom lamps and Lulu the fawn." data-alt-en="The SENORA kiosk: a log counter with the SENORA sign, a moss arch of shelves, a stone pond with a waterfall, mushroom lamps and Lulu the fawn." data-alt-zh="SENORA 森林小店：挂着招牌的原木柜台、苔藓拱门货架、带小瀑布的石头水池、蘑菇灯和小鹿鹿鹿。" loading="lazy" decoding="async">
+{{SPOTS}}
+    </div></div>
+    <p class="spot-say" id="spot-say" role="status" aria-live="polite"></p>
+  </div>
+  <div class="wrap">
+    <ol class="spot-list">
+{{SPOTLIST}}
+    </ol>
+    <dl class="visit rv">
+      <div><dt>[[City||城市]]</dt><dd>[[Chongqing||重庆]]</dd></div>
+      <div><dt>[[Opens||开业]]</dt><dd>[[20 May 2027||2027年5月20日]]</dd></div>
+      <div><dt>[[Mall||商场]]</dt><dd><span class="fill">[[To be announced||即将公布]]</span></dd></div>
+      <div><dt>[[Next||下一站]]</dt><dd>[[Chengdu||成都]]</dd></div>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot tone-deep">
+  <div class="wrap foot-in">
+    <img class="foot-logo" src="img/logo.webp" width="1100" height="788" alt="SENORA Handmade Soap &amp; Bath" loading="lazy" decoding="async">
+    <div class="foot-cols">
+      <nav aria-label="Collections">
+        {{FOOTLINKS}}
+        <a href="#gifts">[[Gift boxes||礼盒]]</a>
+        <a href="#kiosk">[[The kiosk||森林小店]]</a>
+      </nav>
+      <div class="foot-notes">
+        <p>[[Prices in RMB are the kiosk prices and include tax. US dollar prices are converted at ¥{{FX}} to $1, for reference.||人民币价格为门店含税价。美元价格按 ¥{{FX}} 兑 $1 换算，仅供参考。]]</p>
+        <p>[[Soap and bath products are not food, even when they look like it. Keep them away from small children.||香皂和沐浴产品不是食物，哪怕看起来很像。请放在幼儿拿不到的地方。]]</p>
+        <p>[[Pictures show our designs. Colours and details of the finished pieces can differ a little.||图片为设计效果，成品的颜色和细节可能略有不同。]]</p>
+      </div>
+    </div>
+    <p class="foot-end">© 2026 SENORA</p>
+  </div>
+</footer>
+
+<!-- ================================================================== QUICK VIEW -->
+<dialog class="qv" id="qv" aria-labelledby="qv-name">
+  <div class="qv-in">
+    <div class="qv-pic" id="qv-pic"></div>
+    <div class="qv-info">
+      <div class="qv-a">
+        <p class="qv-coll" id="qv-coll"></p>
+        <h2 class="qv-name" id="qv-name"></h2>
+        <p class="qv-alt" id="qv-alt"></p>
+        <p class="qv-price" id="qv-price"></p>
+      </div>
+      <div class="qv-b">
+        <p class="qv-line" id="qv-line"></p>
+        <dl class="qv-facts" id="qv-facts"></dl>
+        <ul class="qv-notes" id="qv-notes"></ul>
+      </div>
+      <div class="qv-nav">
+        <button type="button" class="ibtn" id="qv-prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg><span class="vh">[[Previous piece||上一件]]</span></button>
+        <span class="qv-count" id="qv-count"></span>
+        <button type="button" class="ibtn" id="qv-next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg><span class="vh">[[Next piece||下一件]]</span></button>
+      </div>
+    </div>
+    <button type="button" class="qv-close" id="qv-close">[[Close||关闭]]</button>
+  </div>
+</dialog>
+
+<script type="application/json" id="catalog-data">{{CATALOG_JSON}}</script>
+<script src="sky.js?v={{V}}" defer></script>
+<script src="shop.js?v={{V}}" defer></script>
+</body>
+</html>

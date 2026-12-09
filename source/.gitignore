@@ -3,3 +3,4 @@ node_modules/
 *.pdf
 shot3_*.png
 __pycache__/
+.cache/

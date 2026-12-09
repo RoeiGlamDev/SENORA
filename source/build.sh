@@ -8,6 +8,7 @@ cp -rn ../img/. site3/img/            # start from the published images (re-crop
 python3 senora_model.py               # -> model3.json (all numbers)
 python3 build3.py                     # -> site3/index.html (screen) + site3/print.html (PDF)
 python3 pdf3.py                       # -> SENORA_Master_Plan_v3.pdf (needs Playwright + Chrome)
+python3 shop/build_shop.py            # -> ../shop/ (the customer site; prices from model3.json)
 cp site3/index.html ../index.html
 cp -r site3/img/. ../img/
 cp SENORA_Master_Plan_v3.pdf ../SENORA_Master_Plan.pdf

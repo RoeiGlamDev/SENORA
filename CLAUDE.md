@@ -5,6 +5,7 @@ This repository holds Roei's business plan for **SENORA** ("Handmade Soap & Bath
 - Live page (GitHub Pages, `main` branch, root): https://roeiglamdev.github.io/SENORA/
 - PDF: `SENORA_Master_Plan.pdf` (A4 landscape, 24 pages)
 - The root (`index.html`, `img/`, PDF) is the **published output**. Edit the source in `source/`, then rebuild.
+- Customer site: `shop/` (published at https://roeiglamdev.github.io/SENORA/shop/ once it is on `main`). Source in `source/shop/`. See "The shop site" below.
 
 ## How to rebuild and publish
 
@@ -29,6 +30,33 @@ In a Claude Code cloud session: `pip install --break-system-packages playwright=
 | `source/crops*.py`, `crop_gifts.py`, `crop_apple.py` | Cut product pictures out of Roei's design boards in `source/up/` into `img/p/*.jpg` (600×455, blurred letterbox). Only rerun if a board changes. |
 | `source/up/` | Roei's original images: logo, 3 kiosk renders, 4 product boards (Forest, Christmas, CNY, add-ons), gift boxes, Peace Apple. |
 
+## The shop site (`shop/`, source in `source/shop/`)
+
+A customer-facing catalogue, separate from the plan: English and Chinese, US$ or RMB, all 52 pieces and 3 gift boxes with pictures and prices. It shows **sell prices only**, never costs. It is a catalogue, not a checkout: there is no cart.
+
+```
+cd source/shop && python3 build_shop.py     # or ../build.sh, which runs it too
+```
+
+| File | What it does |
+|---|---|
+| `build_shop.py` | Fills `template.html` and writes `shop/index.html`, `shop.css`, `shop.js`, `sky.js`, fonts. Prices come from `../model3.json` (retail). |
+| `catalog.py` | Customer names and one-line descriptions in English and Chinese, collections, gift-box contents, kiosk hotspots. |
+| `template.html`, `shop.css`, `shop.js` | Page, styles, behaviour. Text is written `[[English||中文]]`; prices `{{¥299}}`. Both languages are in the HTML and CSS shows one. |
+| `sky.js` | The hero's cloud sea (WebGL, no libraries). Stills `shop/img/sky-*.{jpg,webp}` are the fallback. |
+| `make_images.py`, `crops_shop.py` | Label-free product crops from the boards, 4× upscaled (Real-ESRGAN x4plus via `ncnn`; falls back to Lanczos). Rerun only if a board changes. |
+| `make_kiosk.py` | Cuts the kiosk out of the mall render (also removes the Chanel / Dior / Loewe signs). |
+| `make_brand.py`, `make_fonts.py`, `make_og.py` | Logo and wordmark files from Roei's logo; the Chinese display font subset (rerun after changing Chinese text); the share picture. |
+
+Decisions made for the shop (keep unless Roei says otherwise):
+
+- Language sets the currency (English → US$, 中文 → RMB) until the visitor picks a currency by hand.
+- The logo is never redrawn: the footer uses the full lockup, the top bar uses the SENORA lettering cropped from it.
+- No rounded cards, no zoom on hover, no uppercase tracked labels, no emoji. Corners are 2 px. One field colour per collection.
+- Fonts are in `shop/fonts/` and nothing loads from another site, so the page works in China and sends visitors' data nowhere.
+- Two pieces have no picture yet (Year of the Monkey Soap, Lucky Lulu Bath Bomb): they show a gold 猴 / 福 plate. Add `monkey` / `luckylulu` to `crops_shop.py` and drop the `nopic` flag in `catalog.py` when Roei has pictures.
+- Design skills in `.claude/skills/` (Hallmark, Unslop, Hairline, Astryx) are pinned copies; see `.claude/skills/SOURCES.md`. The shop follows Hallmark and Unslop.
+
 ## Model assumptions (in `senora_model.py`)
 
 USD/CNY 6.65 · VAT 13% (profit is after VAT) · delivery 5% of factory price · cosmetic filing ¥3,000 per SKU (bath bombs, bubble bars, scrubs, lotions, creams; plain soap needs none) · mold + filing spread over 2.5× the first order (year-round) or 2× (seasonal) · product cost 24% of net sales · fees 5.6% · fixed costs ¥70,800/month · base case ¥250k sales/month. Launch cash ≈ ¥1.04M ($157k), actually spent ≈ ¥783k, break-even ≈ ¥114k/month, payback ≈ 9 months. Trademarks: 4 marks × classes 3/21/28/35 = ¥12,000 (class 28 added for the Lulu figures). Walk-away factory price = the price at which a product's margin falls to 65% (`WALK_MARGIN`); if every product came in at it, break-even would be ≈ ¥135k.
@@ -45,6 +73,8 @@ USD/CNY 6.65 · VAT 13% (profit is after VAT) · delivery 5% of factory price ·
 - Kiosk is his low design (versions 1 or 3 preferred). Mascot is **Lulu** the fawn (not "Popo").
 
 ## Open questions
+
+- The shop states "Opening in Chongqing on 20 May 2027", "Chengdu next" and "free blind-box Lulu at ¥299" from the plan. Roei should confirm these before the shop goes public. The mall is shown as "To be announced".
 
 - Chapter 9 dates (Guangdong trip 11–15 Jan 2027) and the Chongqing mall shortlist (MixC, Times Paradise Walk, The Ring, Raffles City, IFS) are suggestions; Roei hasn't confirmed them.
 
