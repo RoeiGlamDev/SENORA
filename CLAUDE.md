@@ -55,6 +55,8 @@ cd source/shop && python3 build_shop.py     # or ../build.sh, which runs it too
 | `make_scenes.py` | Exports Roei's scene pictures (`source/up/scene_*.webp`) to `shop/img/scene-*.webp`. |
 | `make_brand.py`, `make_fonts.py`, `make_og.py` | Logo and wordmark files from Roei's logo; the Chinese display font subset (rerun after changing Chinese text); the share picture. |
 
+**Its own address.** Roei wants the shop at its own GitHub address, in a separate repository (`senora-shop` → https://roeiglamdev.github.io/senora-shop/), so it never replaces the plan. That repository holds only the finished site (sell prices, no costs or suppliers). To update it: build, then `source/shop/publish_site.sh /path/to/senora-shop`. A cloud session cannot create the repository: Roei creates it on GitHub (public, so Pages works on a free account), then it can be attached and pushed to.
+
 The picture scripts only need rerunning when a board or scene changes. They need tools that are not in the repo: `torch` + `big-lama.pt` (`$SENORA_LAMA`), `ncnn` + the Real-ESRGAN x4plus model (`$SENORA_SR_MODELS`), `rembg`, and the full Noto Serif SC font (`$SENORA_FONT_SRC`).
 
 Decisions made for the shop (keep unless Roei says otherwise):
@@ -86,6 +88,7 @@ USD/CNY 6.65 · VAT 13% (profit is after VAT) · delivery 5% of factory price ·
 
 ## Open questions
 
+- Shop address: waiting for Roei to create the `senora-shop` repository on GitHub. Then push the site with `publish_site.sh` and turn on Pages (branch `main`, root).
 - Shop: Roei will send the **WhatsApp and WeChat numbers** (then fill `SITE` in `catalog.py` and rebuild). No online payment yet: decide if orders stay on WhatsApp / WeChat or move to a WeChat mini-program or shop.
 - The shop states "Opening in Chongqing on 20 May 2027", "Chengdu next" and "free blind-box Lulu at ¥299" from the plan. Roei should confirm these before the shop goes public. The mall is shown as "To be announced".
 - Chapter 9 dates (Guangdong trip 11–15 Jan 2027) and the Chongqing mall shortlist (MixC, Times Paradise Walk, The Ring, Raffles City, IFS) are suggestions; Roei hasn't confirmed them.
