@@ -21,6 +21,7 @@ M = json.load(open(os.path.join(HERE, '..', 'model3.json'), encoding='utf-8'))
 FX = M['fx']
 IMG = json.load(open(os.path.join(HERE, 'images.json')))
 E = lambda s: html.escape(str(s), quote=True)
+BASE = (SITE.get('url') or '').rstrip('/') + '/' if SITE.get('url') else ''   # share pictures need a full address
 
 def T(en, zh):
     """Both languages, side by side. CSS shows the chosen one."""
@@ -125,7 +126,7 @@ def shell(fname, title_en, title_zh, desc, main, home=False):
 <meta name="theme-color" content="#dff0f8">
 <meta property="og:title" content="{E(title_en)}">
 <meta property="og:description" content="{E(desc)}">
-<meta property="og:image" content="img/og.jpg">
+<meta property="og:image" content="{BASE}img/og.jpg">{f'{chr(10)}<meta property="og:url" content="{BASE}{fname}">{chr(10)}<link rel="canonical" href="{BASE}{fname}">' if BASE else ''}
 <link rel="icon" href="img/icon-64.png" sizes="64x64">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/playfair-italic-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -417,7 +418,7 @@ def build():
     for f in os.listdir(OUT):
         if re.match(r'(p|c)-[\w-]+\.html$', f): os.remove(os.path.join(OUT, f))
     out = [home()] + [coll_page(c) for c in ALLC] + [prod_page(it) for it in ITEMS]
-    data = dict(fx=FX, site=SITE, items={it['k']: dict(en=it['en'], zh=it['zh'], cny=it['cny'], per=list(it['per']) if it['per'] else None,
+    data = dict(fx=FX, site={k: v for k, v in SITE.items() if k != 'url'}, items={it['k']: dict(en=it['en'], zh=it['zh'], cny=it['cny'], per=list(it['per']) if it['per'] else None,
                 img=(f'img/cut/{it["k"]}-s.webp' if it.get('cut') else f'img/p/{it["k"]}-s.webp' if it.get('photo') else ''), glyph=it['glyph']) for it in ITEMS})
     open(os.path.join(OUT, 'data.js'), 'w', encoding='utf-8').write('window.SENORA=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
     for f in ('shop.css', 'shop.js', 'clouds.js'): shutil.copy(os.path.join(HERE, f), os.path.join(OUT, f))

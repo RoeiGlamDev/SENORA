@@ -215,8 +215,9 @@ SCENES = {
  'island': dict(pod=(0.5, 0.5), size=0.3),
 }
 
-# Contact details for the chat bubbles and for sending an order. Empty until Roei supplies them.
+# The shop's address, and contact details for the chat bubbles and for sending an order (empty until Roei supplies them).
 SITE = dict(
+    url='https://roeiglamdev.github.io/SENORA-WEB/',   # the shop's own address; used for share pictures (WhatsApp, WeChat)
     whatsapp='',      # full number with country code, digits only, e.g. 8613800000000
     wechat_id='',     # WeChat ID shown in the WeChat bubble
     wechat_qr='',     # path of a QR picture inside shop/img/, e.g. img/wechat-qr.png
