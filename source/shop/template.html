@@ -2,8 +2,9 @@
 <html lang="en" data-lang="en" data-cur="usd">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SENORA, handmade soap and bath from a small forest</title>
+<meta name="claude:search" content="The SENORA shop: a catalogue of handmade soap and bath bombs shaped like fawns, mushrooms and pinecones, in four collections (Forest, Everyday, Christmas, New Year) plus three gift boxes. Visitors switch between English and Chinese and between US dollar and RMB prices, open any piece for a closer view, or read a plain price list. The hero shows a forest kiosk standing in a sea of drifting clouds; the look is deep forest green with sharp-cornered pictures. Also called a product catalogue, lookbook or storefront.">
 <meta name="description" content="SENORA makes handmade soap and bath bombs shaped like fawns, mushrooms and pinecones. See all four collections with prices in US dollars or RMB.">
 <meta name="theme-color" content="#0f3d2e">
 <meta property="og:title" content="SENORA, a forest you can bathe in">
@@ -21,7 +22,7 @@ var l=q.get('lang')||s['senora-lang']||(/^zh/i.test(navigator.language||'')?'zh'
 var c=q.get('cur')||s['senora-cur']||(l==='zh'?'cny':'usd');c=c==='cny'?'cny':'usd';
 d.setAttribute('data-lang',l);d.setAttribute('data-cur',c);d.lang=l==='zh'?'zh-Hans':'en';d.className+=' js';})();
 </script>
-<link rel="stylesheet" href="shop.css?v={{V}}">
+<link rel="stylesheet" href="shop.css">
 </head>
 <body>
 <a class="skip" href="#collections">[[Skip to the collections||跳到系列]]</a>
@@ -205,7 +206,7 @@ d.setAttribute('data-lang',l);d.setAttribute('data-cur',c);d.lang=l==='zh'?'zh-H
 </dialog>
 
 <script type="application/json" id="catalog-data">{{CATALOG_JSON}}</script>
-<script src="sky.js?v={{V}}" defer></script>
-<script src="shop.js?v={{V}}" defer></script>
+<script src="sky.js" defer></script>
+<script src="shop.js" defer></script>
 </body>
 </html>

@@ -125,7 +125,7 @@ def build():
     sb, sl = spots(); i3 = size('island-kiosk3-1400.webp'); i1 = size('island-kiosk1-1400.webp'); bb = IMG['blindbox']
     data = dict(fx=FX, items=[{k: v2 for k, v2 in it.items() if k not in ('kind',)} for it in ITEMS])
     rep = {
-        '{{V}}': v, '{{FX}}': f'{FX:g}',
+        '{{FX}}': f'{FX:g}',
         '{{DOORS}}': '\n'.join(door(c, n) for n, c in enumerate(COLLS)),
         '{{JUMP}}': ''.join(f'<a href="#{c["id"]}">{T(*c["name"])}</a>' for c in COLLS),
         '{{COLLECTIONS}}': '\n'.join(collection(c) for c in COLLS),
