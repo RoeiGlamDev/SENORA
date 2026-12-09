@@ -395,6 +395,7 @@ html:not(.js) .spot-say{display:none}
   .scene--coll,.scene--lulu{--size:.34 !important}
   .scene--coll .sbox,.scene--lulu .sbox{top:0;--h:max(56.25vw,calc(100vh - 190px));--w:calc(var(--h) * 1.7778);transform-origin:50% 0;
     transform:translate(calc(-50% + var(--shift)),0) scale(calc(1.02 + var(--p,0) * .06))}
+  @supports (width:1cqw){ .scene--coll .sbox,.scene--lulu .sbox{--h:max(56.25cqw,calc(100cqh - 190px))} }   /* follows the phone's address bar */
   .s-ui{align-items:flex-end;justify-content:center;padding:0 10px 10px}
   .scene--kiosk .sbox{margin-top:3vh}
   .is-flip .s-ui{justify-content:center}
